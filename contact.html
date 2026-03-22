@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Get a Quote — Crafted Nest, Salem</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0; min-height: 80vh; }
+    .contact-sidebar {
+      background: var(--charcoal); padding: 72px 56px;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      position: sticky; top: 72px; height: fit-content;
+    }
+    .contact-sidebar .eyebrow { color: rgba(212,170,80,0.85); }
+    .contact-sidebar .eyebrow::before { background: rgba(212,170,80,0.7); }
+    .contact-sidebar h2 { color: var(--white); margin-bottom: 10px; }
+    .contact-sidebar h2 em { color: var(--gold-light); }
+    .contact-sidebar > p { color: rgba(255,255,255,0.55); font-size: 0.86rem; margin-bottom: 44px; }
+    .info-block { display: flex; flex-direction: column; gap: 28px; margin-bottom: 44px; }
+    .info-item { display: flex; gap: 16px; align-items: flex-start; }
+    .info-icon { width: 40px; height: 40px; background: rgba(184,146,42,0.12); border: 1px solid rgba(184,146,42,0.25); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .info-label { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .info-val { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.7; }
+    .info-val a { color: rgba(255,255,255,0.75); transition: color 0.3s; }
+    .info-val a:hover { color: var(--gold); }
+    .sidebar-hours { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 24px; margin-bottom: 36px; }
+    .sidebar-hours-title { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .sidebar-hours-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: rgba(255,255,255,0.55); padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .sidebar-hours-row:last-child { border-bottom: none; }
+    .sidebar-hours-row span:last-child { color: rgba(255,255,255,0.8); }
+    .sidebar-socials { display: flex; gap: 12px; }
+    .sidebar-social { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: rgba(255,255,255,0.45); transition: var(--transition); }
+    .sidebar-social:hover { border-color: var(--gold); color: var(--gold); }
+    .contact-form-col { background: var(--white); padding: 72px 64px; }
+    .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--charcoal); margin-bottom: 8px; }
+    .form-subtitle { font-size: 0.85rem; color: var(--text-mid); margin-bottom: 40px; line-height: 1.7; }
+    .form-section-title { font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-light); margin: 32px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .form-grid { display: flex; flex-direction: column; gap: 20px; }
+    .service-checkboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checkbox-item { display: flex; align-items: center; gap: 10px; cursor: none; }
+    .checkbox-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); cursor: none; }
+    .checkbox-item label { font-size: 0.8rem; color: var(--text-mid); cursor: none; }
+    .budget-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .budget-btn { padding: 10px 18px; font-size: 0.72rem; border: 1px solid var(--border); color: var(--text-mid); cursor: none; transition: var(--transition); background: var(--white); font-family: 'DM Sans', sans-serif; }
+    .budget-btn.selected, .budget-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--pale-gold); }
+    .form-note { font-size: 0.72rem; color: var(--text-light); display: flex; align-items: flex-start; gap: 8px; line-height: 1.6; }
+    .form-note::before { content: 'ℹ'; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+    .submit-row { display: flex; align-items: center; gap: 24px; margin-top: 8px; flex-wrap: wrap; }
+
+    /* Map embed */
+    .map-section { background: var(--ivory); padding: 72px 0 0; }
+    .map-container { width: 100%; height: 400px; border-top: 1px solid var(--border); position: relative; overflow: hidden; }
+    .map-container iframe { width: 100%; height: 100%; border: none; }
+    .map-overlay-badge { position: absolute; top: 24px; left: 24px; background: var(--white); padding: 16px 22px; box-shadow: var(--shadow-md); border-left: 3px solid var(--gold); }
+    .map-badge-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--charcoal); margin-bottom: 4px; }
+    .map-badge-addr { font-size: 0.72rem; color: var(--text-mid); }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-sidebar { position: static; }
+      .contact-form-col { padding: 48px 24px; }
+      .service-checkboxes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-loader"><div><div class="loader-logo">Crafted<span>Nest</span></div><div class="loader-bar"></div></div></div>
+<div class="cursor"></div><div class="cursor-ring"></div>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">CN</div>
+    <div class="nav-logo-text"><span class="nav-logo-name">Crafted Nest</span><span class="nav-logo-sub">Interior Design Studio · Salem</span></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="products.html" class="nav-link">Products</a></li>
+    <li><a href="services.html" class="nav-link">Services</a></li>
+    <li><a href="works.html" class="nav-link">Works</a></li>
+    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta-btn">Get a Quote</a></li>
+  </ul>
+  <button class="mobile-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<div style="padding-top:72px;background:var(--charcoal);">
+  <div class="container" style="padding-top:48px;padding-bottom:48px;">
+    <nav class="breadcrumb" style="border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:16px;margin-bottom:32px;">
+      <a href="index.html" style="color:rgba(255,255,255,0.4)">Home</a><span class="breadcrumb-sep" style="color:rgba(255,255,255,0.2)">›</span><span style="color:var(--gold-light)">Contact</span>
+    </nav>
+    <p class="eyebrow" style="color:rgba(212,170,80,0.8)">Get In Touch</p>
+    <h1 style="color:var(--white);">Let's create your<br/><em>dream space</em></h1>
+    <p style="color:rgba(255,255,255,0.6);margin-top:14px;max-width:460px;">Fill the form below and our design team will reach out within 24 hours for a free consultation.</p>
+  </div>
+</div>
+
+<!-- CONTACT LAYOUT -->
+<div class="contact-layout">
+
+  <!-- SIDEBAR -->
+  <div class="contact-sidebar">
+    <p class="eyebrow">Our Details</p>
+    <h2>Visit our<br/><em>Experience Centre</em></h2>
+    <p>Salem's only dedicated interior showroom — come in, touch materials and see life-size displays.</p>
+
+    <div class="info-block">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Address</div>
+          <div class="info-val">Crafted Nest Interior Design Studio<br/>Interior Experience Centre<br/>Salem, Tamil Nadu — 636 XXX</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Phone / WhatsApp</div>
+          <div class="info-val"><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a><br/><a href="https://wa.me/91XXXXXXXXXX">WhatsApp Us →</a></div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-val"><a href="mailto:craftednest@gmail.com">craftednest@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📸</div>
+        <div>
+          <div class="info-label">Instagram</div>
+          <div class="info-val"><a href="https://instagram.com/_craftednest_" target="_blank">@_craftednest_</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-hours">
+      <div class="sidebar-hours-title">Working Hours</div>
+      <div class="sidebar-hours-row"><span>Monday – Saturday</span><span>9:00 AM – 7:00 PM</span></div>
+      <div class="sidebar-hours-row"><span>Sunday</span><span>By Appointment</span></div>
+      <div class="sidebar-hours-row"><span>Public Holidays</span><span>Closed</span></div>
+    </div>
+
+    <div class="sidebar-socials">
+      <a href="https://instagram.com/_craftednest_" target="_blank" class="sidebar-social">ig</a>
+      <a href="#" class="sidebar-social">yt</a>
+      <a href="https://wa.me/91XXXXXXXXXX" class="sidebar-social">wa</a>
+      <a href="#" class="sidebar-social">fb</a>
+    </div>
+  </div>
+
+  <!-- FORM COLUMN -->
+  <div class="contact-form-col">
+    <div class="contact-form-wrap">
+      <h3 class="form-title">Request a Free Quote</h3>
+      <p class="form-subtitle">Tell us about your project. Once you submit, our team will email you within 24 hours with a detailed consultation plan.</p>
+
+      <!--
+        HOW GOOGLE FORMS INTEGRATION WORKS:
+        1. Go to forms.google.com → Create a new form
+        2. Add fields: Name, Phone, Email, Property Type, Services, Budget, Message
+        3. Click Send → Get prefilled link → Copy the form action URL
+        4. Replace YOUR_GOOGLE_FORM_ID below with your actual form ID
+        5. Replace entry.XXXXXXXXX with your actual field entry IDs
+        6. The form will auto-email you (set up email notifications in Google Forms)
+      -->
+
+      <form
+        id="contactForm"
+        class="form-grid"
+        data-form-action="https://docs.google.com/forms/d/e/YOUR_GOOGLE_FORM_ID/formResponse"
+        novalidate
+      >
+
+        <div class="form-section-title">Personal Information</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fname">Full Name *</label>
+            <input type="text" id="fname" name="entry.FIELD_NAME" class="form-input" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fphone">Mobile Number *</label>
+            <input type="tel" id="fphone" name="entry.FIELD_PHONE" class="form-input" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="femail">Email Address</label>
+          <input type="email" id="femail" name="entry.FIELD_EMAIL" class="form-input" placeholder="yourname@email.com" />
+        </div>
+
+        <div class="form-section-title">Project Details</div>
+
+        <div class="form-group">
+          <label class="form-label">Property Type *</label>
+          <select class="form-select form-input" name="entry.FIELD_PROPERTY" required>
+            <option value="" disabled selected>Select property type</option>
+            <option>Apartment / Flat</option>
+            <option>Independent House / Villa</option>
+            <option>Office / Commercial Space</option>
+            <option>Restaurant / Retail Shop</option>
+            <option>New Construction</option>
+            <option>Renovation</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Services Interested In</label>
+          <div class="service-checkboxes">
+            <label class="checkbox-item"><input type="checkbox" name="entry.FIELD_SERVICES" value="UPVC Interiors" /><span>UPVC Interiors</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="entry.FIELD_SERVICES" value="Exterior Panels" /><span>Exterior Panels</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="entry.FIELD_SERVICES" value="Loft Ceilings" /><span>Loft / False Ceilings</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="entry.FIELD_SERVICES" value="Modular Kitchen" /><span>Modular Kitchen</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="entry.FIELD_SERVICES" value="Wardrobe" /><span>Wardrobe Design</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="entry.FIELD_SERVICES" value="TV Unit" /><span>TV Unit / Living</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="entry.FIELD_SERVICES" value="3D Visualization" /><span>3D Visualization</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="entry.FIELD_SERVICES" value="Full Home" /><span>Full Home Interior</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Approximate Budget</label>
+          <div class="budget-options" id="budgetOptions">
+            <button type="button" class="budget-btn" onclick="selectBudget(this, 'Below ₹3 Lakhs')">Below ₹3L</button>
+            <button type="button" class="budget-btn" onclick="selectBudget(this, '₹3–7 Lakhs')">₹3–7L</button>
+            <button type="button" class="budget-btn" onclick="selectBudget(this, '₹7–15 Lakhs')">₹7–15L</button>
+            <button type="button" class="budget-btn" onclick="selectBudget(this, '₹15–30 Lakhs')">₹15–30L</button>
+            <button type="button" class="budget-btn" onclick="selectBudget(this, 'Above ₹30 Lakhs')">₹30L+</button>
+          </div>
+          <input type="hidden" id="budgetVal" name="entry.FIELD_BUDGET" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">City / Area in Salem</label>
+          <input type="text" name="entry.FIELD_AREA" class="form-input" placeholder="e.g. Fairlands, Suramangalam, Yercaud Road..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How can we help you? *</label>
+          <textarea name="entry.FIELD_MESSAGE" class="form-textarea" placeholder="Tell us about your space, your vision, and any specific requirements you have..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How did you hear about us?</label>
+          <select class="form-select form-input" name="entry.FIELD_SOURCE">
+            <option value="" disabled selected>Select source</option>
+            <option>Instagram / Social Media</option>
+            <option>Google Search</option>
+            <option>Friend / Family Referral</option>
+            <option>Visited Experience Centre</option>
+            <option>Hoardings / Outdoor Ads</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <p class="form-note">Your enquiry will be automatically sent to our team's email (craftednest@gmail.com). We will contact you within 24 hours to schedule a free consultation.</p>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-gold" style="font-size:0.72rem;">Submit Enquiry →</button>
+          <p style="font-size:0.72rem;color:var(--text-light);">🔒 Your details are private and never shared.</p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MAP SECTION -->
+<div class="map-section">
+  <div class="container" style="padding-bottom:48px;">
+    <p class="eyebrow reveal">Find Us</p>
+    <h2 class="reveal reveal-d1">Visit our <em>Experience Centre</em></h2>
+    <p class="reveal reveal-d2" style="margin-top:10px;max-width:500px;">Walk into Salem's only dedicated interior design showroom. See full-size displays, touch real materials, and get a free consultation on the spot.</p>
+  </div>
+  <div class="map-container">
+    <!-- Replace src with actual Google Maps embed for your exact address -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62469.50!2d78.14!3d11.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf1f5c22a1c9d%3A0x1f2e8f0fe0e0e0e0!2sSalem%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1234567890"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Crafted Nest Location - Salem"
+    ></iframe>
+    <div class="map-overlay-badge">
+      <div class="map-badge-title">Crafted Nest</div>
+      <div class="map-badge-addr">Interior Experience Centre, Salem, TN</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand-name">Crafted <span>Nest</span></div><p class="footer-tagline">Salem's premier interior design studio and Experience Centre.</p><div class="footer-socials"><a href="https://instagram.com/_craftednest_" target="_blank" class="footer-social">ig</a><a href="#" class="footer-social">yt</a><a href="https://wa.me/91XXXXXXXXXX" class="footer-social">wa</a><a href="#" class="footer-social">fb</a></div></div>
+      <div><p class="footer-col-title">Pages</p><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="services.html">Services</a></li><li><a href="works.html">Our Works</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer-col-title">Services</p><ul class="footer-links"><li><a href="services.html">UPVC Interiors</a></li><li><a href="services.html">Exterior Panels</a></li><li><a href="services.html">Loft Ceilings</a></li><li><a href="services.html">Modular Kitchen</a></li><li><a href="services.html">Wardrobe Design</a></li></ul></div>
+      <div><p class="footer-col-title">Contact Us</p><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span>Experience Centre, Salem, Tamil Nadu</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><a href="tel:+91XXXXXXXXXX" style="color:rgba(255,255,255,0.55);">+91 XXXXX XXXXX</a></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><a href="mailto:craftednest@gmail.com" style="color:rgba(255,255,255,0.55);">craftednest@gmail.com</a></div></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><p class="footer-copy">© 2026 Crafted Nest Interior Design Studio, Salem.</p><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms</a></div></div>
+</footer>
+
+<a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Crafted%20Nest!%20I'd%20like%20to%20get%20a%20quote." class="whatsapp-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="white"/></svg>
+</a>
+<button class="back-top">↑</button>
+
+<script src="js/main.js"></script>
+<script>
+  function selectBudget(btn, val) {
+    document.querySelectorAll('.budget-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('budgetVal').value = val;
+  }
+</script>
+</body>
+</html>

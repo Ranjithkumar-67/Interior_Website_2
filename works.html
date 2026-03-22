@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Works — Crafted Nest, Salem</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 48px 0 52px; }
+    .filter-btn { padding: 10px 22px; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--border); background: var(--white); color: var(--text-mid); cursor: none; transition: var(--transition); font-family: 'DM Sans', sans-serif; }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--pale-gold); }
+    .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .work-item { position: relative; overflow: hidden; aspect-ratio: 4/3; cursor: none; }
+    .work-item.tall { grid-row: span 2; aspect-ratio: auto; }
+    .work-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; display: block; }
+    .work-item:hover img { transform: scale(1.07); }
+    .work-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,17,14,0.82) 0%, transparent 55%); opacity: 0; transition: opacity 0.4s ease; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
+    .work-item:hover .work-overlay { opacity: 1; }
+    .work-cat { font-size: 0.56rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px; }
+    .work-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--white); margin-bottom: 10px; }
+    .work-view { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+<div class="page-loader"><div><div class="loader-logo">Crafted<span>Nest</span></div><div class="loader-bar"></div></div></div>
+<div class="cursor"></div><div class="cursor-ring"></div>
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">CN</div><div class="nav-logo-text"><span class="nav-logo-name">Crafted Nest</span><span class="nav-logo-sub">Interior Design Studio · Salem</span></div></a>
+  <ul class="nav-menu">
+    <li><a href="index.html" class="nav-link">Home</a></li><li><a href="about.html" class="nav-link">About</a></li><li><a href="products.html" class="nav-link">Products</a></li><li><a href="services.html" class="nav-link">Services</a></li><li><a href="works.html" class="nav-link active">Works</a></li><li><a href="contact.html" class="nav-link">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta-btn">Get a Quote</a></li>
+  </ul>
+  <button class="mobile-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="page-hero" style="background:var(--charcoal);">
+  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80');"></div>
+  <div class="container"><div class="page-hero-eye"><p class="eyebrow" style="color:rgba(212,170,80,0.8);">Our Portfolio</p></div><h1>Spaces that tell<br/><em>beautiful stories</em></h1><p>500+ projects delivered across Salem, Tamil Nadu — each one unique, each one crafted with love.</p></div>
+</section>
+
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Our Works</span></div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterWorks('all',this)">All Projects</button>
+      <button class="filter-btn" onclick="filterWorks('residential',this)">Residential</button>
+      <button class="filter-btn" onclick="filterWorks('kitchen',this)">Modular Kitchen</button>
+      <button class="filter-btn" onclick="filterWorks('upvc',this)">UPVC</button>
+      <button class="filter-btn" onclick="filterWorks('ceiling',this)">Ceilings</button>
+      <button class="filter-btn" onclick="filterWorks('exterior',this)">Exterior</button>
+      <button class="filter-btn" onclick="filterWorks('commercial',this)">Commercial</button>
+    </div>
+    <div class="works-grid" id="worksGrid">
+      <div class="work-item tall reveal" data-cat="residential" data-hover><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80" alt="Living Room"/><div class="work-overlay"><p class="work-cat">Residential · Full Home</p><p class="work-name">Contemporary Living Room</p><span class="work-view">View Project →</span></div></div>
+      <div class="work-item reveal reveal-d1" data-cat="kitchen" data-hover><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Kitchen"/><div class="work-overlay"><p class="work-cat">Modular Kitchen</p><p class="work-name">Island Kitchen Setup</p><span class="work-view">View Project →</span></div></div>
+      <div class="work-item reveal reveal-d2" data-cat="residential" data-hover><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Bedroom"/><div class="work-overlay"><p class="work-cat">Bedroom Design</p><p class="work-name">Master Bedroom Suite</p><span class="work-view">View Project →</span></div></div>
+      <div class="work-item reveal reveal-d1" data-cat="ceiling" data-hover><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80" alt="Ceiling"/><div class="work-overlay"><p class="work-cat">Loft Ceiling</p><p class="work-name">Coffered Ceiling Design</p><span class="work-view">View Project →</span></div></div>
+      <div class="work-item reveal reveal-d2" data-cat="exterior" data-hover><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Exterior"/><div class="work-overlay"><p class="work-cat">Exterior Panel</p><p class="work-name">ACP Cladding Facade</p><span class="work-view">View Project →</span></div></div>
+      <div class="work-item reveal" data-cat="upvc" data-hover><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80" alt="UPVC"/><div class="work-overlay"><p class="work-cat">UPVC Interiors</p><p class="work-name">UPVC Partition & Doors</p><span class="work-view">View Project →</span></div></div>
+      <div class="work-item reveal reveal-d1" data-cat="commercial" data-hover><img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80" alt="Commercial"/><div class="work-overlay"><p class="work-cat">Commercial</p><p class="work-name">Office Interior</p><span class="work-view">View Project →</span></div></div>
+      <div class="work-item tall reveal reveal-d2" data-cat="residential" data-hover><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80" alt="Full Home"/><div class="work-overlay"><p class="work-cat">Full Home · Salem</p><p class="work-name">Elegant Family Home</p><span class="work-view">View Project →</span></div></div>
+      <div class="work-item reveal" data-cat="kitchen" data-hover><img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&q=80" alt="Kitchen 2"/><div class="work-overlay"><p class="work-cat">Modular Kitchen</p><p class="work-name">L-Shape Kitchen</p><span class="work-view">View Project →</span></div></div>
+    </div>
+    <div style="text-align:center;margin-top:60px;">
+      <a href="contact.html" class="btn btn-gold btn-arrow">Start Your Project</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS STRIP -->
+<section class="section" style="background:var(--ivory);">
+  <div class="container text-center">
+    <p class="eyebrow center reveal">Happy Clients</p>
+    <h2 class="reveal reveal-d1" style="margin-bottom:48px;">What they say about<br/><em>their new space</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;">
+      <div class="review-card reveal"><div class="review-source">Google</div><div class="review-stars">★★★★★</div><p class="review-text">Superb work on our living room and wardrobe. I showed Crafted Nest a picture from Pinterest and they recreated it perfectly within my budget. Simply outstanding!</p><div class="review-author"><div class="review-avatar">T</div><div><div class="review-name">Thenmozhi K.</div><div class="review-date">1 month ago</div></div></div></div>
+      <div class="review-card reveal reveal-d1"><div class="review-source">Google</div><div class="review-stars">★★★★★</div><p class="review-text">The entire team at Crafted Nest were very professional. Their attention to detail in the false ceiling design is remarkable. Highly satisfied with the outcome!</p><div class="review-author"><div class="review-avatar">V</div><div><div class="review-name">Venkatesh B.</div><div class="review-date">2 months ago</div></div></div></div>
+      <div class="review-card reveal reveal-d2"><div class="review-source">Google</div><div class="review-stars">★★★★★</div><p class="review-text">Got my modular kitchen and study room done by them. The carpentry quality is top-notch, prices are reasonable, and they stick to timelines. Will definitely use them again!</p><div class="review-author"><div class="review-avatar">N</div><div><div class="review-name">Nithya R.</div><div class="review-date">3 weeks ago</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div><div class="footer-brand-name">Crafted <span>Nest</span></div><p class="footer-tagline">Salem's premier interior design studio.</p><div class="footer-socials"><a href="https://instagram.com/_craftednest_" target="_blank" class="footer-social">ig</a><a href="#" class="footer-social">yt</a><a href="https://wa.me/91XXXXXXXXXX" class="footer-social">wa</a><a href="#" class="footer-social">fb</a></div></div><div><p class="footer-col-title">Pages</p><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="products.html">Products</a></li><li><a href="services.html">Services</a></li><li><a href="works.html">Works</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><p class="footer-col-title">Services</p><ul class="footer-links"><li><a href="services.html">UPVC Interiors</a></li><li><a href="services.html">Exterior Panels</a></li><li><a href="services.html">Loft Ceilings</a></li><li><a href="services.html">Modular Kitchen</a></li></ul></div><div><p class="footer-col-title">Contact</p><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span>Salem, Tamil Nadu</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><a href="tel:+91XXXXXXXXXX" style="color:rgba(255,255,255,0.55);">+91 XXXXX XXXXX</a></div><div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><a href="mailto:craftednest@gmail.com" style="color:rgba(255,255,255,0.55);">craftednest@gmail.com</a></div></div></div></div><div class="footer-bottom"><p class="footer-copy">© 2026 Crafted Nest, Salem.</p><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer>
+<a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-float" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="white"/></svg></a>
+<button class="back-top">↑</button>
+<script src="js/main.js"></script>
+<script>
+function filterWorks(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.work-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = ''; item.style.opacity = '1';
+    } else {
+      item.style.opacity = '0.25';
+    }
+  });
+}
+</script>
+</body>
+</html>
